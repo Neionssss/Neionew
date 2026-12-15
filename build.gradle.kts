@@ -20,7 +20,7 @@ repositories {
 dependencies {
     minecraft("com.mojang:minecraft:$minecraftVersion")
     implementation("net.fabricmc:fabric-loader:$loaderVersion")
-    implementation(files("/home/nn/IdeaProjects/NCore/build/libs/NCore.jar")) // Put your path to NCore here
+    implementation(files("NCore.jar")) // Put your path to NCore here
     runtimeOnly("me.djtheredstoner:DevAuth-fabric:1.2.2")
 }
 
