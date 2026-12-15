@@ -19,7 +19,7 @@ public class AutoFishing {
     public static void onTick() {
         if (!LocationChecker.isOnSkyblock() || !Config.autoFish() || mc.gui.screen() instanceof AbstractContainerScreen<?> || mc.player.getMainHandItem().getItem() != Items.FISHING_ROD) return;
         var jumpKey = mc.options.keyJump;
-        if (mc.player.isUnderWater() && Config.getUp() && mc.player.getAirSupply() <= 0) {
+        if (mc.player.isUnderWater() && Config.leaveWater() && mc.player.getAirSupply() <= 0) {
             jumpKey.setDown(true);
             isAutoJumping = true;
         } else if (isAutoJumping) {

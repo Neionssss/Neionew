@@ -3,6 +3,7 @@ package neionew;
 import neionew.gui.Tab;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.world.entity.Entity;
+import org.joml.Vector2d;
 
 import java.awt.*;
 import java.util.*;

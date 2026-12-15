@@ -3,20 +3,25 @@ import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.17-SNAPSHOT"
+    id("net.fabricmc.fabric-loom") version "1.19-SNAPSHOT"
 }
 
-val modVersion: String by project
-val minecraftVersion: String by project
-val loaderVersion: String by project
-val modName: String by project
+val minecraftVersion="26.4"
+val loaderVersion="0.20.1"
+val modVersion="3.1"
+val modName="neionew"
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    maven("https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1")
+}
 
 dependencies {
     minecraft("com.mojang:minecraft:$minecraftVersion")
     implementation("net.fabricmc:fabric-loader:$loaderVersion")
-    implementation(files("ncore.jar")) // Put your path to NCore here
+    implementation(files("/home/nn/IdeaProjects/NCore/build/libs/NCore.jar")) // Put your path to NCore here
+    runtimeOnly("me.djtheredstoner:DevAuth-fabric:1.2.2")
 }
 
 tasks {
@@ -43,7 +48,7 @@ tasks {
             "depends" to mapOf(
                 "fabricloader" to ">=${loaderVersion}",
                 "minecraft" to minecraftVersion,
-                "ncore" to "1.0.4"
+                "ncore" to "1.0.5"
             )
         )
 

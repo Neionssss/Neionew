@@ -16,8 +16,11 @@ public class Setting {
 
     public Setting(String key, Object... args) {
         this.name = key;
-
-        switch (args[0]) {
+        if (args.length == 0) {
+            this.category = Config.Category.GENERAL;
+            this.type = Config.Type.BOOLEAN;
+            this.value = false;
+        } else switch (args[0]) {
             case Config.Category cat when args.length == 1 || (args.length == 2 && args[1] instanceof Boolean) -> {
                 this.category = cat;
                 this.type = Config.Type.BOOLEAN;

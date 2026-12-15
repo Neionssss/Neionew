@@ -8,7 +8,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -26,12 +25,12 @@ public abstract class ScreenMixin {
         for (KeyMapping kb : mc.options.keyMappings) {
             InputConstants.Key boundKey = ((KeyMappingAccessor) kb).getKey();
 
-            if (boundKey.getType() != InputConstants.Type.KEYSYM) continue;
+            if (boundKey.getType() != InputConstants.Type.KEYBOARD) continue;
             int keyCode = boundKey.getValue();
             if (keyCode == -1) continue;
 
-            int state = GLFW.glfwGetKey(mc.getWindow().handle(), keyCode);
-            kb.setDown(state == 1);
+            var state = InputConstants.isKeyDown(keyCode);
+            kb.setDown(state);
         }
     }
 }

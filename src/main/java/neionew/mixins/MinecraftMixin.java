@@ -2,7 +2,6 @@ package neionew.mixins;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
-import neionew.ClickGUI;
 import neionew.Neionew;
 import neionew.features.*;
 import neionew.Config;
@@ -50,7 +49,7 @@ public abstract class MinecraftMixin {
     public ClientLevel level;
 
     @Inject(method = "tick", at = @At("RETURN"))
-    private void var4(CallbackInfo ci) {
+    private void onTick(CallbackInfo ci) {
         if (player == null || level == null) return;
         long now = System.currentTimeMillis();
         AutoReel.onTick();
@@ -60,16 +59,16 @@ public abstract class MinecraftMixin {
         if (gui.screen() == null && now - LocationChecker.lastClick > 150) {
             boolean handled = false;
 
-            if (var5(Config.clickGUI())) {
+            if (isKeyDown(Config.clickGUI())) {
                 gui.setScreen(Neionew.clickGUI);
                 handled = true;
-            } else if (var5(Config.lobbyScannerBind())) {
+            } else if (isKeyDown(Config.lobbyScannerBind())) {
                 Config.toggle("MGM Lobby Scanner");
                 handled = true;
             } else if (LocationChecker.isOnSkyblock()) {
-                if (var5(Config.warpLoch())) LocationChecker.warpToLoch();
-                else if (var5(Config.warpIslandKey())) LocationChecker.warpToIsland();
-                else if (var5(Config.partyWarp())) getConnection().sendCommand("party warp");
+                if (isKeyDown(Config.warpLoch())) LocationChecker.warpToLoch();
+                else if (isKeyDown(Config.warpIslandKey())) LocationChecker.warpToIsland();
+                else if (isKeyDown(Config.partyWarp())) getConnection().sendCommand("party warp");
                 else return;
 
                 handled = true;
@@ -80,9 +79,9 @@ public abstract class MinecraftMixin {
     }
 
     @Unique
-    private boolean var5(int keyCode) {
+    private boolean isKeyDown(int keyCode) {
         if (keyCode <= 0) return false;
-        return InputConstants.isKeyDown(getWindow(), keyCode);
+        return InputConstants.isKeyDown(keyCode);
     }
 
     @Inject(method = "pickBlockOrEntity", at = @At("HEAD"), cancellable = true)

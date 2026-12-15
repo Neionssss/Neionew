@@ -6,9 +6,9 @@ import neionew.Neionew;
 import neionew.LocationChecker;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.armadillo.Armadillo;
 import net.minecraft.world.entity.animal.turtle.Turtle;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.monster.hoglin.Hoglin;
 
 import java.awt.Color;
 import java.util.Map;
@@ -98,7 +98,7 @@ public class ESP {
     private static void handleEntity(LivingEntity entity, Color colorr) {
         Color color;
         if (entity instanceof Turtle || entity instanceof ArmorStand stand && safeName(stand).contains("Shellwise")) color = Color.green;
-        else if (entity instanceof Armadillo) color = Color.pink else color = colorr;
+        else if (entity instanceof Armadillo) color = Color.pink; else color = colorr;
 
         if (entity instanceof ArmorStand) {
             entity.setCustomNameVisible(false);

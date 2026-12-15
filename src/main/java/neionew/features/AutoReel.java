@@ -17,11 +17,11 @@ public class AutoReel {
     private static boolean reelHandled;
 
     public static void onTick() {
-        if (!Config.autoReel() || mc.player.getMainHandItem().getItem() != Items.LEAD) return;
+        if (!Config.autoReel() || mc.player.getMainHandItem().getItem() != Items.PAPER) return;
         boolean canUse = false;
 
         for (Entity e : mc.level.entitiesForRendering()) {
-            if (!(e instanceof ArmorStand as) || as.distanceTo(mc.player) > 12) continue;
+            if (!(e instanceof ArmorStand as) || as.distanceTo(mc.player) > 16) continue;
             if (Objects.equals(safeName(as), "REEL")) {
                 canUse = true;
                 break;

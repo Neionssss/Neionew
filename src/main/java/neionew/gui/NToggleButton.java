@@ -23,8 +23,8 @@ public class NToggleButton extends NButton {
     }
 
     @Override
-    public void draw(GuiGraphicsExtractor context, double mouseX, double mouseY) {
-        boolean hovered = isHovered(mouseX, mouseY);
+    public void draw(GuiGraphicsExtractor ctx) {
+        boolean hovered = isHovered(ctx.mouseX(), ctx.mouseY());
         boolean enabled = Config.get(label);
 
         int baseColor;
@@ -36,10 +36,10 @@ public class NToggleButton extends NButton {
             baseColor = hovered ? red.darker().getRGB() : red.getRGB();
         }
 
-        roundedFill(context, x, y, width, height, baseColor);
+        roundedFill(ctx, x, y, width, height, baseColor);
         int textX = x + width / 2;
         int textY = y + (height - mc.font.lineHeight) / 2;
-        context.centeredText(mc.font, label, textX, textY, Color.white.getRGB());
+        ctx.centeredText(mc.font, label, textX, textY, Color.white.getRGB());
 
         if (!subButtons.isEmpty()) {
             int size = 8;
@@ -50,19 +50,19 @@ public class NToggleButton extends NButton {
                     int left = x + width - i;
                     int top = y + 6 + i / 2;
                     int bottom = y + height - 6 - i / 2;
-                    context.fill(left, top, left + 2, bottom, yellow);
+                    ctx.fill(left, top, left + 2, bottom, yellow);
                 }
             } else {
                 for (int i = 0; i < size; i++) {
                     int left = x + i;
                     int top = y + 6 + i / 2;
                     int bottom = y + height - 6 - i / 2;
-                    context.fill(left, top, left + 2, bottom, yellow);
+                    ctx.fill(left, top, left + 2, bottom, yellow);
                 }
             }
         }
 
-        if (opened) for (NButton b : subButtons) { b.draw(context, mouseX, mouseY); }
+        if (opened) for (NButton b : subButtons) { b.draw(ctx); }
     }
 
     @Override
@@ -71,18 +71,18 @@ public class NToggleButton extends NButton {
     }
 
     @Override
-    public boolean mouseClicked(final MouseButtonEvent click) {
-        if (click.button() == 0 && isHovered(click.x(), click.y())) {
-            onClick(click);
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+    public boolean mouseClicked(final MouseButtonEvent event) {
+        if (event.isLeftMouse() && isHovered(event.x(), event.y())) {
+            onClick(event);
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         }
-        if (click.button() == 1 && isHovered(click.x(), click.y()) && !subButtons.isEmpty()) {
+        if (event.isRightMouse() && isHovered(event.x(), event.y()) && !subButtons.isEmpty()) {
             for (NButton b : NButton.getButtons()) {
                 if (b instanceof NToggleButton kb && kb != this) kb.opened = false;
             }
             opened = !opened;
         }
-        if (opened) for (NButton b : subButtons) b.mouseClicked(click);
+        if (opened) for (NButton b : subButtons) b.mouseClicked(event);
         return false;
     }
 

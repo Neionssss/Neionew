@@ -35,7 +35,7 @@ public class ClickGUI extends Screen {
     }
 
     @Override
-    public void extractBackground(final @NotNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {}
+    public void extractBackground(final @NotNull GuiGraphicsExtractor graphics) {}
 
     private void loadTab() {
         NButton.clearAll();
@@ -84,14 +84,14 @@ public class ClickGUI extends Screen {
 
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor context, final int mouseX, final int mouseY, final float a) {
+    public void extractRenderState(final GuiGraphicsExtractor context) {
         int colX = width / 2 - 100;
         int colWidth = 200;
         int topY = 60;
         int bottomY = topY + getByCategory(currentTab).size() * 25;
         context.fill(colX - 10, topY, colX - 8, bottomY, 0xFF555555); // левая полоса
         context.fill(colX + colWidth + 10, topY, colX + colWidth + 8, bottomY, 0xFF555555); // правая полоса
-        NButton.getButtons().forEach(btn -> btn.draw(context, mouseX, mouseY));
+        NButton.getButtons().forEach(btn -> btn.draw(context));
         context.centeredText(mc.font, title, width / 2, 25, 0xFFFFFF);
     }
 

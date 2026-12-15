@@ -29,7 +29,7 @@ public class Config {
     public static boolean autoFish() { return get("Auto Fishing"); }
     public static boolean autoReel() { return get("Auto-Reel Lasso"); }
     public static boolean bobberCount() { return get ("Bobber count"); }
-    public static boolean getUp() { return get("Leave the water if drowning"); }
+    public static boolean leaveWater() { return get("Leave the water if drowning"); }
     public static boolean autoJoinSB() { return get("Auto Join SB"); }
     public static boolean hideFoodBar() { return get("Hide Food Bar"); }
     public static boolean hideArmorBar() { return get("Hide Armor Bar"); }
@@ -61,20 +61,24 @@ public class Config {
     public enum Type { BOOLEAN, SELECTOR, NUMBER, KEYBIND }
 
     static {
-        var af = add("Auto Fishing", Category.GENERAL);
-        add("Auto-Reel Lasso", Category.GENERAL);
+        var af = add("Auto Fishing");
         af.addSubSetting(new Setting("Leave the water if drowning", Category.SETTINGS));
         af.addSubSetting(new Setting("Bobber count", Category.SETTINGS));
-        add("Legit Inventory Move", Category.GENERAL);
-        add("Full Bright", Category.GENERAL);
-        add("Container Chat", Category.GENERAL);
-        add("Auto Join SB", Category.GENERAL);
-        add("Hide Food Bar", Category.GENERAL);
-        add("Hide Armor Bar", Category.GENERAL);
-        var ae = add("Auto Experiments", Category.GENERAL);
+        add("Auto-Reel Lasso");
+        add("Legit Inventory Move");
+        add("Full Bright");
+        add("Container Chat");
+        add("Auto Join SB");
+        add("Hide Food Bar");
+        add("Hide Armor Bar");
+        var ae = add("Auto Experiments");
         ae.addSubSetting(new Setting("Serums count",Category.SETTINGS, 3, 0, 3));
         ae.addSubSetting(new Setting("Experiments Click Delay", Category.SETTINGS, 300, 150, 1000));
         add("Server Pack Mode", Category.GENERAL, List.of("Disabled", "Auto-Accept", "Auto-Reject"));
+        var sc = add("MGM Lobby Scanner");
+        sc.addSubSetting(new Setting("Warp to MGM", Category.SETTINGS, true));
+        sc.addSubSetting(new Setting("Warp to Island", Category.SETTINGS, true));
+        sc.addSubSetting(new Setting("Warp Timer", Category.SETTINGS, true));
 
         add("Tracers", Category.ESP);
         add("Middle Click ESP", Category.ESP);
@@ -84,11 +88,6 @@ public class Config {
         add("Torrhus Hoglin ESP", Category.ESP);
         add("Pest ESP", Category.ESP);
 
-
-        var sc = add("MGM Lobby Scanner", Category.GENERAL);
-        sc.addSubSetting(new Setting("Warp to MGM", Category.SETTINGS, true));
-        sc.addSubSetting(new Setting("Warp to Island", Category.SETTINGS, true));
-        sc.addSubSetting(new Setting("Warp Timer", Category.SETTINGS, true));
         var abc = add("Auto Book Combine", Category.COMBINE);
         abc.addSubSetting(new Setting("Disable when done", Category.SETTINGS));
         add("Auto Rune Combine", Category.COMBINE);

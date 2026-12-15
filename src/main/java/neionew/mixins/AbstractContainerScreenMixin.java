@@ -7,6 +7,7 @@ import neionew.features.experiments.Superpairs;
 import neionew.features.experiments.Ultrasequencer;
 import neionew.LocationChecker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -14,7 +15,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,10 +31,15 @@ import static org.apache.commons.lang3.Strings.CI;
 public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMenu> extends Screen {
 
     @Shadow
-    private Slot lastClickSlot;
-    @Shadow
     @Nullable
-    protected Slot hoveredSlot;
+    protected abstract SlotWidget getHoveredSlot();
+
+    @Shadow
+    private @Nullable SlotWidget lastClickSlotWidget;
+    @Shadow
+    protected int leftPos;
+    @Shadow
+    protected int topPos;
     @Unique
     private static ContainerChat containerChat;
     @Unique
@@ -57,11 +62,11 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     }
 
     @Inject(method = "extractRenderState", at = @At(value = "HEAD"))
-    private void var81(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+    private void var81(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         var cn = title.getString();
         var isAnviling = Config.bookCombine() && cn.contains("Anvil");
         var isRuning = Config.runeCombine() && cn.contains("Runic Pedestal");
-        if (Config.containerChat() && !isAnviling && !isRuning) containerChat.onRender(graphics, width, height, mouseX, mouseY);
+        if (Config.containerChat() && !isAnviling && !isRuning) containerChat.onRender(graphics, width, height);
         final AbstractContainerScreen<?> container = (AbstractContainerScreen<?>) (Object) this;
         var handler = container.getMenu();
         if (handler instanceof ChestMenu cm) {
@@ -74,10 +79,10 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
         }
     }
 
-    @Inject(method = "extractSlot", at = @At("TAIL"))
-    private void var3(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY, CallbackInfo ci) {
+    @Inject(method = "extractContents", at = @At("TAIL"))
+    private void var3(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         final AbstractContainerScreen<?> container = (AbstractContainerScreen<?>) (Object) this;
-        if (container.getMenu() instanceof ChestMenu cm && title.getString().startsWith("Superpairs (") && Config.autoExperiments() && LocationChecker.isInPrivateIsland() && lastClickSlot != null) superpairs.onDraw(graphics, lastClickSlot, cm.slots);
+        if (container.getMenu() instanceof ChestMenu cm && title.getString().startsWith("Superpairs (") && Config.autoExperiments() && LocationChecker.isInPrivateIsland() && lastClickSlotWidget != null) superpairs.onDraw(graphics, lastClickSlotWidget, cm.slots, leftPos, topPos);
     }
 
 
@@ -87,9 +92,9 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
         var isAnviling = Config.bookCombine() && cn.contains("Anvil");
         var isRunning =  Config.runeCombine() && cn.contains("Runic Pedestal");
         if (isAnviling || isRunning) {
-            if (hoveredSlot == null) return;
+            if (getHoveredSlot() == null) return;
             cir.cancel();
-            var stack = hoveredSlot.getItem();
+            var stack = getHoveredSlot().slot().getItem();
             if (stack.getItem() == Items.PLAYER_HEAD && cn.contains("Runic Pedestal")) RuneCombine.rune = stack.getDisplayName().getString();
         }
         if (Config.autoExperiments() && CI.startsWithAny(cn, "Ultrasequencer (", "Chronomatron (")) cir.cancel();

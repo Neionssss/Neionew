@@ -2,6 +2,7 @@ package neionew.features.experiments;
 
 import ncore.RenderUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
@@ -22,7 +23,8 @@ public class Superpairs {
 
     public final HashMap<Slot, Pair<ItemStack, String>> pairs = new HashMap<>();
 
-    public void onDraw(GuiGraphicsExtractor context, Slot lc, List<Slot> slots) {
+    public void onDraw(GuiGraphicsExtractor context, SlotWidget slotWidget, List<Slot> slots, int leftPos, int topPos) {
+        var lc = slotWidget.slot();
         if (lc.index < 9 || lc.index > 44) return;
         var stack = lc.getItem();
         if (!(stack.getItem() instanceof BlockItem bi && (bi.getBlock() instanceof StainedGlassBlock || bi.getBlock() instanceof StainedGlassPaneBlock))) pairs.put(lc, new Pair<>(stack, safeName(stack) + ":" + stack.getItem()));
@@ -32,8 +34,8 @@ public class Superpairs {
             var prev = entry.getValue();
             var prevStack = prev.getA();
 
-            if ((safeName(curItem) + ":" + curItem.getItem()).equals(prev.getB()) && cur.index != lc.index && cur.hasItem() && slots.stream().anyMatch(s -> unformattedText(safeName(s.getItem())).contains("second button"))) RenderUtils.highlightSlot(context, cur, Color.yellow);
-            context.item(prevStack, cur.x, cur.y);
+            if ((safeName(curItem) + ":" + curItem.getItem()).equals(prev.getB()) && cur.index != lc.index && cur.hasItem() && slots.stream().anyMatch(s -> unformattedText(safeName(s.getItem())).contains("second button"))) RenderUtils.highlightSlot(context, leftPos + cur.x, topPos + cur.y, Color.yellow);
+            context.item(prevStack, leftPos + cur.x, topPos + cur.y);
             cur.getItem().set(DataComponents.CUSTOM_NAME, prevStack.getCustomName());
         }
     }

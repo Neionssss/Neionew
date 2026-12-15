@@ -41,13 +41,13 @@ public class SelectorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         graphics.text(mc.font, title, width / 2 - mc.font.width(title) / 2, 30, Color.white.getRGB());
-        for (var btn : btnList) btn.draw(graphics, mouseX, mouseY);
+        for (var btn : btnList) btn.draw(graphics);
     }
 
     @Override
-    public void extractBackground(final @NotNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float a) {}
+    public void extractBackground(final @NotNull GuiGraphicsExtractor graphics) {}
 
     @Override
     public boolean mouseClicked(final @NotNull MouseButtonEvent event, final boolean doubleClick) {

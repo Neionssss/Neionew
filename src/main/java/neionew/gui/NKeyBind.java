@@ -21,11 +21,11 @@ public class NKeyBind extends NButton {
     }
 
     @Override
-    public void draw(GuiGraphicsExtractor context, double mouseX, double mouseY) {
-        roundedFill(context, x, y, width, height, isHovered(mouseX, mouseY) ? 0xFF555555 : 0xFF333333);
+    public void draw(GuiGraphicsExtractor context) {
+        roundedFill(context, x, y, width, height, isHovered(context.mouseX(), context.mouseY()) ? 0xFF555555 : 0xFF333333);
         int key = Config.get(label);
 
-        String display = waiting ? "Press key..." : (label + ": " + (key == -1 ? "NONE" : InputConstants.Type.KEYSYM.getOrCreate(key).getDisplayName().getString().toUpperCase(Locale.ENGLISH)));
+        String display = waiting ? "Press key..." : (label + ": " + (key == -1 ? "NONE" : InputConstants.Type.KEYBOARD.getOrCreate(key).getDisplayName().getString().toUpperCase(Locale.ENGLISH)));
         int textX = x + width / 2;
         int textY = y + (height - mc.font.lineHeight) / 2;
         context.centeredText(mc.font, display, textX, textY, Color.white.getRGB());

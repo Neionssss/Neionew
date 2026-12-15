@@ -31,7 +31,7 @@ public abstract class HudMixin {
         if (LocationChecker.isOnSkyblock() && Config.hideArmorBar()) ci.cancel();
     }
     @Inject(method = "extractRenderState", at = @At(value = "TAIL"))
-    public void var090(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    public void var090(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         GalateaTimer.handleTimer(graphics);
         if (Config.bobberCount() && LocationChecker.isOnSkyblock()) {
             long count = StreamSupport.stream(mc.level.entitiesForRendering().spliterator(), false).filter(e -> e instanceof FishingHook fh && fh.getPlayerOwner() != null && fh.getPlayerOwner() != mc.player && fh.distanceTo(mc.player) <= 30 && !fh.getPlayerOwner().getName().getString().equals("§bMartin ")).count();

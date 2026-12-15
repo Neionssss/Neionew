@@ -24,7 +24,7 @@ public class RuneCombine {
         if (rune == null) return;
         var slots = screen.slots;
         if (slots.stream().anyMatch(s -> unformattedText(safeName(s.getItem())).contains("Error!"))) {
-            TextUtils.sendMessage(Component.literal("Item reset, since it is not combinable"));
+            TextUtils.info(Component.literal("Item reset, since it is not combinable"));
             rune = null;
             mc.player.closeContainer();
             return;

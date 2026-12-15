@@ -1,7 +1,7 @@
 package neionew.mixins;
 
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.world.level.material.FogType;
@@ -18,15 +18,15 @@ import static ncore.NCore.mc;
 public abstract class FogRendererMixin {
 
     @Shadow
-    @Final
-    private GpuBuffer emptyBuffer;
-
-    @Shadow
     protected abstract FogType getFogType(Camera camera);
 
     @Shadow
     @Final
     public static int FOG_UBO_SIZE;
+
+    @Shadow
+    @Final
+    private GpuBuffer emptyBuffer;
 
     @Inject(method = "getBuffer", at = @At("HEAD"), cancellable = true)
     private void s(FogRenderer.FogMode mode, CallbackInfoReturnable<GpuBufferSlice> cir) {
